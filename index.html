@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ELEVO Гид · Семейный экспресс</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== ГЛОБАЛЬНЫЕ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: #FDE8D0;
+            color: #1e1a16;
+            line-height: 1.5;
+            font-size: 18px;
+            padding-bottom: 90px;
+        }
+
+        /* ===== ХЕДЕР ===== */
+        .app-header {
+            background: #FDE8D0;
+            padding: 18px 20px 14px;
+            border-bottom: 4px solid #3D2B5A;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background: rgba(253, 232, 208, 0.96);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .app-header .logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 26px;
+            color: #3D2B5A;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-header .logo span {
+            font-weight: 400;
+            color: #6e5a7a;
+            font-size: 18px;
+        }
+
+        .app-header .badge-nfc {
+            background: #3D2B5A;
+            color: #FDE8D0;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .app-header .family-name {
+            font-size: 18px;
+            color: #3D2B5A;
+            background: rgba(61, 43, 90, 0.12);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* ===== НАВИГАЦИЯ ВНИЗУ ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #FDE8D0;
+            border-top: 4px solid #3D2B5A;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 12px;
+            z-index: 100;
+            backdrop-filter: blur(6px);
+            background: rgba(253, 232, 208, 0.98);
+            overflow-x: auto;
+            gap: 2px;
+        }
+
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0px;
+            background: transparent;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            color: #6e5a7a;
+            cursor: pointer;
+            padding: 4px 10px;
+            transition: all 0.2s;
+            border-bottom: 4px solid transparent;
+            min-width: 48px;
+        }
+
+        .bottom-nav .nav-item .icon {
+            font-size: 26px;
+            line-height: 1.2;
+        }
+
+        .bottom-nav .nav-item.active {
+            color: #3D2B5A;
+            border-bottom-color: #E8772E;
+            background: rgba(61, 43, 90, 0.06);
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* ===== СТРАНИЦЫ ===== */
+        .page {
+            display: none;
+            padding: 20px 20px 30px;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: #3D2B5A;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #6e5a7a;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        /* ===== БЛОКИ (крупные, цветные) ===== */
+        .block {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 0 #d5c0b0;
+            border: 2px solid #d5c0b0;
+        }
+
+        .block-purple {
+            background: #3D2B5A;
+            color: #FDE8D0;
+            border-color: #3D2B5A;
+            box-shadow: 0 4px 0 #1e1430;
+        }
+        .block-purple h4, .block-purple .meta, .block-purple p { color: #FDE8D0; }
+
+        .block-orange {
+            background: #E8772E;
+            color: #FFFFFF;
+            border-color: #E8772E;
+            box-shadow: 0 4px 0 #b85c1e;
+        }
+        .block-orange h4, .block-orange .meta, .block-orange p { color: #FFFFFF; }
+
+        .block-beige {
+            background: #f5ede6;
+            border-color: #d5c0b0;
+        }
+
+        .block h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: #3D2B5A;
+            margin-bottom: 4px;
+        }
+
+        .block .meta {
+            font-size: 16px;
+            color: #6e5a7a;
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+
+        .block p {
+            font-size: 18px;
+            color: #1e1a16;
+            line-height: 1.5;
+        }
+
+        .block .badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 30px;
+            margin-right: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-time { background: #3D2B5A; color: #FDE8D0; }
+        .badge-location { background: #e8d5c0; color: #3D2B5A; }
+        .badge-star { background: #E8772E; color: #FFFFFF; }
+        .badge-warm { background: #f0d5b0; color: #3D2B5A; }
+
+        /* ===== ТАЙМЛАЙН ===== */
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 14px;
+            align-items: stretch;
+        }
+
+        .timeline-item .time {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #3D2B5A;
+            min-width: 60px;
+            padding-top: 4px;
+            background: #f5ede6;
+            padding: 6px 14px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #d5c0b0;
+            height: fit-content;
+        }
+
+        .timeline-item .content {
+            flex: 1;
+            background: #FFFFFF;
+            border: 2px solid #d5c0b0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+
+        .timeline-item .content h4 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #3D2B5A;
+            margin-bottom: 2px;
+        }
+        .timeline-item .content p { font-size: 17px; color: #1e1a16; }
+        .timeline-item .content .location { font-size: 15px; color: #6e5a7a; margin-top: 4px; font-weight: 500; }
+
+        /* ===== ЧАТЫ ===== */
+        .chat-messages {
+            background: #FFFFFF;
+            border: 2px solid #d5c0b0;
+            border-radius: 16px;
+            padding: 16px 18px;
+            max-height: 360px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+
+        .chat-messages .msg {
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0e3d8;
+        }
+        .chat-messages .msg:last-child { border-bottom: none; margin-bottom: 0; }
+
+        .chat-messages .msg .sender {
+            font-weight: 700;
+            font-size: 17px;
+            color: #3D2B5A;
+        }
+        .chat-messages .msg .sender.self { color: #E8772E; }
+        .chat-messages .msg .sender.org { color: #3D2B5A; }
+
+        .chat-messages .msg .text { font-size: 18px; color: #1e1a16; margin-top: 2px; }
+        .chat-messages .msg .time { font-size: 13px; color: #6e5a7a; margin-top: 2px; }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 3px solid #d5c0b0;
+            border-radius: 14px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 18px;
+            background: #FFFFFF;
+            color: #1e1a16;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+        .chat-input input:focus { border-color: #3D2B5A; outline: none; }
+
+        .chat-input button {
+            background: #3D2B5A;
+            color: #FDE8D0;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 3px 0 #1e1430;
+        }
+        .chat-input button:hover { background: #E8772E; box-shadow: 0 3px 0 #b85c1e; }
+
+        /* ===== ВОПРОСЫ ===== */
+        .question-form {
+            background: #FFFFFF;
+            border: 2px solid #d5c0b0;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+
+        .question-form select, .question-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 3px solid #d5c0b0;
+            border-radius: 12px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 18px;
+            background: #FFFFFF;
+            color: #1e1a16;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+        .question-form select:focus, .question-form textarea:focus { border-color: #3D2B5A; outline: none; }
+        .question-form textarea { min-height: 90px; resize: vertical; }
+
+        .question-form .btn-send {
+            background: #3D2B5A;
+            color: #FDE8D0;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 3px 0 #1e1430;
+        }
+        .question-form .btn-send:hover { background: #E8772E; box-shadow: 0 3px 0 #b85c1e; }
+
+        .q-item {
+            background: #FFFFFF;
+            border: 2px solid #d5c0b0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+
+        .q-item .q {
+            font-weight: 700;
+            font-size: 18px;
+            color: #3D2B5A;
+        }
+        .q-item .a {
+            font-size: 17px;
+            color: #1e1a16;
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 2px solid #f0e3d8;
+        }
+        .q-item .status {
+            font-size: 14px;
+            font-weight: 600;
+            color: #6e5a7a;
+            margin-top: 6px;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            background: #f0e3d8;
+        }
+        .q-item .status.answered { background: #3D2B5A; color: #FDE8D0; }
+
+        /* ===== КАРТА ===== */
+        .map-container {
+            background: #FFFFFF;
+            border: 2px solid #d5c0b0;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+
+        .map-placeholder {
+            background: #f5ede6;
+            border-radius: 12px;
+            padding: 40px 20px;
+            margin-bottom: 16px;
+            border: 3px dashed #d5c0b0;
+            text-align: center;
+        }
+        .map-placeholder .icon-big { font-size: 56px; display: block; }
+        .map-placeholder p { font-size: 18px; color: #6e5a7a; margin-top: 6px; font-weight: 500; }
+
+        .map-locations {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .map-locations .loc {
+            background: #fcf8f4;
+            padding: 12px 14px;
+            border: 2px solid #d5c0b0;
+            border-radius: 10px;
+        }
+        .map-locations .loc strong { color: #3D2B5A; font-size: 17px; }
+        .map-locations .loc span { color: #6e5a7a; font-size: 14px; display: block; }
+
+        .btn-nav {
+            display: inline-block;
+            background: #3D2B5A;
+            color: #FDE8D0;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 12px;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 3px 0 #1e1430;
+        }
+        .btn-nav:hover { background: #E8772E; box-shadow: 0 3px 0 #b85c1e; }
+        .btn-nav.block { display: block; width: 100%; }
+
+        /* ===== УЧАСТНИКИ ===== */
+        .participant-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            border: 2px solid #d5c0b0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+
+        .participant-item .info .name {
+            font-weight: 700;
+            font-size: 19px;
+            color: #3D2B5A;
+        }
+        .participant-item .info .team { font-size: 15px; color: #6e5a7a; }
+
+        .participant-item .btn-chat {
+            background: #3D2B5A;
+            color: #FDE8D0;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 3px 0 #1e1430;
+        }
+        .participant-item .btn-chat:hover { background: #E8772E; box-shadow: 0 3px 0 #b85c1e; }
+        .participant-item.self { border-color: #3D2B5A; background: #f5ede6; border-width: 3px; }
+
+        /* ===== ФОТО ===== */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .photo-grid .photo {
+            background: #e8d5c0;
+            border-radius: 12px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #6e5a7a;
+            border: 3px solid #d5c0b0;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            min-height: 100px;
+            font-weight: 600;
+        }
+        .photo-grid .photo:hover { border-color: #3D2B5A; }
+        .photo-grid .photo .label { font-size: 14px; font-weight: 600; color: #6e5a7a; text-align: center; }
+
+        .btn-upload {
+            background: #3D2B5A;
+            color: #FDE8D0;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            margin-top: 12px;
+            box-shadow: 0 3px 0 #1e1430;
+        }
+        .btn-upload:hover { background: #E8772E; box-shadow: 0 3px 0 #b85c1e; }
+
+        /* ===== ПРОФИЛЬ ===== */
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 2px solid #f0e3d8;
+            font-size: 18px;
+        }
+        .profile-item .label { color: #6e5a7a; }
+        .profile-item .value { font-weight: 600; color: #3D2B5A; }
+
+        .profile-settings .setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 2px solid #f0e3d8;
+        }
+        .profile-settings .setting .label { font-size: 18px; font-weight: 500; }
+
+        .toggle {
+            width: 52px;
+            height: 28px;
+            background: #e8d5c0;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .toggle.on { background: #3D2B5A; }
+        .toggle::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: left 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .toggle.on::after { left: 27px; }
+
+        .btn-logout {
+            background: transparent;
+            color: #E8772E;
+            border: 3px solid #E8772E;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            margin-top: 16px;
+        }
+        .btn-logout:hover { background: #E8772E; color: #FFFFFF; }
+
+        /* ===== УВЕДОМЛЕНИЕ ===== */
+        .notification {
+            background: #FFFFFF;
+            border-left: 8px solid #E8772E;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            border: 2px solid #d5c0b0;
+            box-shadow: 0 3px 0 #d5c0b0;
+        }
+        .notification .time { font-size: 15px; color: #6e5a7a; font-weight: 600; }
+        .notification p { font-size: 19px; color: #1e1a16; font-weight: 500; }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 480px) {
+            body { font-size: 16px; }
+            .app-header .logo { font-size: 20px; }
+            .app-header .family-name { font-size: 14px; padding: 4px 12px; }
+            .bottom-nav .nav-item { font-size: 8px; padding: 2px 4px; min-width: 36px; }
+            .bottom-nav .nav-item .icon { font-size: 20px; }
+            .page { padding: 14px 14px 20px; }
+            .page-title { font-size: 24px; }
+            .block { padding: 16px 18px; }
+            .block h4 { font-size: 19px; }
+            .block p { font-size: 16px; }
+            .timeline-item .time { font-size: 15px; min-width: 50px; padding: 4px 10px; }
+            .timeline-item .content h4 { font-size: 17px; }
+            .timeline-item .content p { font-size: 15px; }
+            .map-locations { grid-template-columns: 1fr; }
+            .photo-grid { grid-template-columns: 1fr 1fr; }
+            .chat-input input { font-size: 16px; padding: 12px 14px; }
+            .chat-input button { font-size: 17px; padding: 12px 20px; }
+            .participant-item .info .name { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ХЕДЕР ===== -->
+    <header class="app-header">
+        <div class="logo">
+            ELEVO <span>· Гид</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="family-name" id="familyNameDisplay">Семья Ивановых</span>
+            <span class="badge-nfc">NFC</span>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 1: ГЛАВНАЯ ===== -->
+    <!-- ============================================================ -->
+    <div class="page active" id="page-main">
+        <div class="block block-purple">
+            <h4>Добро пожаловать!</h4>
+            <p style="font-size:20px;">Семья Ивановых, вы активировали NFC-карточку.</p>
+            <p style="font-size:18px; opacity:0.9;">Здесь вся актуальная информация фестиваля «Семейный экспресс».</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <span class="badge badge-time">Карточка активна</span>
+                <span class="badge badge-location">Команда 7</span>
+                <span class="badge badge-star">Домик №12</span>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div class="notification">
+            <div class="time">🕐 08:30 · Сегодня</div>
+            <p>Зарядка с олимпийским чемпионом через 30 минут! Сбор на главной сцене.</p>
+        </div>
+
+        <div class="notification" style="border-left-color:#3D2B5A;">
+            <div class="time">🍽️ 13:00 · Сегодня</div>
+            <p>Обед в столовой. Шведский стол, вегетарианские блюда.</p>
+        </div>
+
+        <div class="block">
+            <h4>📋 Сегодняшнее расписание</h4>
+            <div style="margin-top:12px;">
+                <div class="timeline-item">
+                    <div class="time">08:00</div>
+                    <div class="content">
+                        <h4>Подъём · Завтрак</h4>
+                        <p>Шведский стол в главном корпусе.</p>
+                        <div class="location">📍 Столовая</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">09:00</div>
+                    <div class="content" style="border-left: 6px solid #E8772E;">
+                        <h4>Зарядка с чемпионом <span class="badge badge-star">⭐</span></h4>
+                        <p>Олимпийский чемпион по лёгкой атлетике проведёт разминку.</p>
+                        <div class="location">📍 Главная сцена</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">11:00</div>
+                    <div class="content">
+                        <h4>Станция «Доверие»</h4>
+                        <p>Командные игры на доверие и взаимопонимание.</p>
+                        <div class="location">📍 Спортплощадка</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">14:00</div>
+                    <div class="content" style="border-left: 6px solid #E8772E;">
+                        <h4>Кулинарный батл</h4>
+                        <p>Дети против родителей — кто приготовит лучший десерт?</p>
+                        <div class="location">📍 Кухня на открытом воздухе</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">17:00</div>
+                    <div class="content">
+                        <h4>Мастер-класс комиков <span class="badge badge-warm">🎭</span></h4>
+                        <p>Уроки импровизации и стендапа от профессиональных комиков.</p>
+                        <div class="location">📍 Лаунж-зона</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">20:00</div>
+                    <div class="content" style="border-left: 6px solid #3D2B5A;">
+                        <h4>Киносеанс под открытым небом <span class="badge badge-warm">🎬</span></h4>
+                        <p>Семейный фильм на большом экране. Пледы и попкорн выдаются.</p>
+                        <div class="location">📍 Поляна у костра</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-nav block" onclick="switchPage('page-schedule')">📅 Полное расписание всех дней →</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 2: РАСПИСАНИЕ ===== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-schedule">
+        <h3 class="page-title">📅 Полное расписание</h3>
+        <p class="page-subtitle">Все 4 дня фестиваля с подробным описанием.</p>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+            <button class="btn-nav" style="padding:10px 24px; font-size:16px;" onclick="showDay(1)">День 1</button>
+            <button class="btn-nav" style="padding:10px 24px; font-size:16px;" onclick="showDay(2)">День 2</button>
+            <button class="btn-nav" style="padding:10px 24px; font-size:16px;" onclick="showDay(3)">День 3</button>
+            <button class="btn-nav" style="padding:10px 24px; font-size:16px;" onclick="showDay(4)">День 4</button>
+        </div>
+
+        <div id="dayContent">
+            <!-- День 1 -->
+            <div class="day-schedule" data-day="1">
+                <div class="block block-beige">
+                    <h4>День 1 · Знакомство</h4>
+                    <div class="meta">Заезд до 16:00</div>
+                    <ul style="list-style:none; padding:0; font-size:18px; margin-top:8px;">
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• Заселение в уютные домики. Вас встретят аниматоры, помогут с багажом и проведут экскурсию по территории.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• Командные тренинги и интерактивы. Весёлые игры на знакомство, которые помогают быстро растопить лёд.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• Торжественное открытие фестиваля. Яркое шоу, приветствие организаторов и символический ритуал отправления.</li>
+                        <li style="padding:6px 0;">• Вечер знакомств у костра. Живая музыка, песни под гитару, тёплые разговоры в уютной атмосфере.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- День 2 -->
+            <div class="day-schedule" data-day="2" style="display:none;">
+                <div class="block block-beige">
+                    <h4>День 2 · Доверие</h4>
+                    <ul style="list-style:none; padding:0; font-size:18px; margin-top:8px;">
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 09:00 — Зарядка с олимпийским чемпионом <span class="badge badge-star">⭐</span>. Бодрое утро, урок мотивации и дисциплины.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 11:00 — Станции на доверие и понимание. Задания, требующие полного доверия к партнёру: лабиринты, балансирование.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 14:00 — Кулинарный батл: дети против родителей. Весёлое соревнование, кто приготовит самое вкусное блюдо.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 17:00 — Дискотека (детская и взрослая). Две площадки: детская с аниматорами и взрослая с ретро-хитами.</li>
+                        <li style="padding:6px 0;">• 20:00 — Киносеанс под открытым небом <span class="badge badge-warm">🎬</span>. Семейный фильм на большом экране.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- День 3 -->
+            <div class="day-schedule" data-day="3" style="display:none;">
+                <div class="block block-beige">
+                    <h4>День 3 · Приключение</h4>
+                    <ul style="list-style:none; padding:0; font-size:18px; margin-top:8px;">
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 09:00 — Зарядка с олимпийским чемпионом <span class="badge badge-star">⭐</span>. Комплекс на координацию и выносливость.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 11:00 — Поход в стиле Форта Боярд. Квест-игра на всей территории: более 10 этапов, от переправ до поиска сокровищ.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 14:00 — Мастер-классы от комиков <span class="badge badge-warm">🎭</span>. Уроки импровизации и стендапа для всей семьи.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 17:00 — Костер с подведением итогов. Обсуждаем день, делимся яркими моментами, вручаем символические награды.</li>
+                        <li style="padding:6px 0;">• 19:00 — Концерт от семей. Каждая семья готовит номер: песня, стихи, сценка или танец.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- День 4 -->
+            <div class="day-schedule" data-day="4" style="display:none;">
+                <div class="block block-beige">
+                    <h4>День 4 · Финал</h4>
+                    <ul style="list-style:none; padding:0; font-size:18px; margin-top:8px;">
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 10:00 — Торжественное закрытие. Подводим итоги фестиваля, благодарим каждую семью за участие.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 12:00 — Вручение подарков и сертификатов. Памятные сувениры, фотокниги, полезные призы от партнёров.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 14:00 — Фотосессия на память. Профессиональный фотограф делает семейные портреты.</li>
+                        <li style="padding:6px 0; border-bottom:1px solid #e8d5c0;">• 16:00 — Выступление хедлайнера <span class="badge badge-star">⭐</span>. Яркое шоу, которое станет кульминацией фестиваля.</li>
+                        <li style="padding:6px 0;">• 18:00 — Прощальный киносеанс <span class="badge badge-warm">🎬</span>. Финальный фильм, который объединит всех участников.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-nav block" onclick="switchPage('page-main')">← На главную</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 3: КАРТА ===== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-map">
+        <h3 class="page-title">🗺️ Карта территории</h3>
+        <p class="page-subtitle">Все локации базы отдыха «Солнечный Бор-2» в Псковской области.</p>
+
+        <div class="map-container">
+            <div class="map-placeholder">
+                <span class="icon-big">🏕️</span>
+                <p>Схема территории «Солнечный Бор-2»</p>
+                <p style="font-size:16px; color:#6e5a7a;">Псковская обл., деревня Опухлики</p>
+            </div>
+
+            <div class="map-locations">
+                <div class="loc"><strong>🏠 Главный корпус</strong> <span>Ресепшен, медпункт, столовая</span></div>
+                <div class="loc"><strong>🏡 Барнхаусы</strong> <span>Проживание семей (двухэтажные)</span></div>
+                <div class="loc"><strong>🏡 Таунхаусы</strong> <span>Проживание семей (отдельные)</span></div>
+                <div class="loc"><strong>🎪 Главная сцена</strong> <span>Концерты, зарядка, открытие</span></div>
+                <div class="loc"><strong>⚽ Спортплощадка</strong> <span>Игры, квесты, турниры</span></div>
+                <div class="loc"><strong>🔥 Костровище</strong> <span>Вечерние посиделки, кино</span></div>
+                <div class="loc"><strong>🎭 Лаунж-зона</strong> <span>Мастер-классы, стендап</span></div>
+                <div class="loc"><strong>🏊 Берег озера</strong> <span>Купание, водные активности</span></div>
+                <div class="loc"><strong>🧖 Баня</strong> <span>Парная, отдых для взрослых</span></div>
+                <div class="loc"><strong>🚌 Остановка</strong> <span>Трансфер до станции</span></div>
+            </div>
+
+            <a href="https://yandex.ru/maps/?text=Псковская+область+деревня+Опухлики" target="_blank" class="btn-nav block" style="margin-top:14px;">
+                🧭 Открыть в навигаторе
+            </a>
+        </div>
+
+        <div class="block block-beige" style="margin-top:14px;">
+            <h4>🚌 Как добраться</h4>
+            <p>От ближайшей ж/д станции организован трансфер до базы (15 минут).</p>
+            <p style="font-size:16px; color:#6e5a7a;">Расписание: каждые 2 часа с 08:00 до 20:00.</p>
+            <p style="font-size:16px; color:#6e5a7a;">📞 Диспетчер: +7 (999) 123-45-67</p>
+            <p style="font-size:16px; color:#6e5a7a;">🚗 Парковка для личного авто — охраняемая, бесплатная.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 4: ЧАТЫ ===== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-chat">
+        <h3 class="page-title">💬 Чаты</h3>
+        <p class="page-subtitle">Общайтесь с участниками и организаторами.</p>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-nav" style="padding:8px 20px; font-size:15px;" onclick="switchChat('general')">Общий чат</button>
+            <button class="btn-nav" style="padding:8px 20px; font-size:15px;" onclick="switchChat('org')">Организаторы</button>
+            <button class="btn-nav" style="padding:8px 20px; font-size:15px;" onclick="switchChat('team')">Команда 7</button>
+        </div>
+
+        <!-- Общий чат -->
+        <div id="chat-general" class="chat-container">
+            <div class="chat-messages" id="generalMessages">
+                <div class="msg">
+                    <div class="sender">Семья Петровых</div>
+                    <div class="text">Всем привет! Кто уже на месте? Мы в барнхаусе №3.</div>
+                    <div class="time">08:15</div>
+                </div>
+                <div class="msg">
+                    <div class="sender">Семья Соколовых</div>
+                    <div class="text">Мы уже заселились, таунхаус №8. Озеро рядом — красота!</div>
+                    <div class="time">08:20</div>
+                </div>
+                <div class="msg">
+                    <div class="sender self">Семья Ивановых</div>
+                    <div class="text">Тоже приехали, барнхаус №12. Ждём зарядку в 09:00!</div>
+                    <div class="time">08:25</div>
+                </div>
+                <div class="msg">
+                    <div class="sender org">Организатор</div>
+                    <div class="text">Всем доброе утро! Напоминаем: зарядка в 09:00 на главной сцене. Олимпийский чемпион уже готов!</div>
+                    <div class="time">08:30</div>
+                </div>
+                <div class="msg">
+                    <div class="sender">Семья Морозовых</div>
+                    <div class="text">У нас вопрос: где можно взять полотенца?</div>
+                    <div class="time">08:35</div>
+                </div>
+                <div class="msg">
+                    <div class="sender org">Организатор</div>
+                    <div class="text">Полотенца выдаются на ресепшен в главном корпусе. Подойдите в любое время.</div>
+                    <div class="time">08:38</div>
+                </div>
+                <div class="msg">
+                    <div class="sender">Семья Кузнецовых</div>
+                    <div class="text">А когда будет баня? Очень хочется попариться!</div>
+                    <div class="time">08:42</div>
+                </div>
+                <div class="msg">
+                    <div class="sender org">Организатор</div>
+                    <div class="text">Баня работает с 16:00 до 22:00 по записи. Записывайтесь на ресепшен.</div>
+                    <div class="time">08:45</div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="generalInput" placeholder="Написать в общий чат...">
+                <button onclick="sendMessage('general')">→</button>
+            </div>
+        </div>
+
+        <!-- Чат с организаторами -->
+        <div id="chat-org" class="chat-container" style="display:none;">
+            <div class="chat-messages" id="orgMessages">
+                <div class="msg">
+                    <div class="sender org">Организатор</div>
+                    <div class="text">Здравствуйте! Чем мы можем помочь вашей семье?</div>
+                    <div class="time">08:00</div>
+                </div>
+                <div class="msg">
+                    <div class="sender self">Семья Ивановых</div>
+                    <div class="text">У нас вопрос по вегетарианскому меню. Есть ли отдельный стол?</div>
+                    <div class="time">08:10</div>
+                </div>
+                <div class="msg">
+                    <div class="sender org">Организатор</div>
+                    <div class="text">Да, мы подготовили отдельный вегетарианский стол на завтрак, обед и ужин. Подойдите к повару, он покажет.</div>
+                    <div class="time">08:15</div>
+                </div>
+                <div class="msg">
+                    <div class="sender self">Семья Ивановых</div>
+                    <div class="text">Спасибо! А можно записаться на баню на сегодня?</div>
+                    <div class="time">08:20</div>
+                </div>
+                <div class="msg">
+                    <div class="sender org">Организатор</div>
+                    <div class="text">Да, конечно. Свободное время есть в 18:00 и 20:00. Какое вам удобно?</div>
+                    <div class="time">08:22</div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="orgInput" placeholder="Написать организаторам...">
+                <button onclick="sendMessage('org')">→</button>
+            </div>
+        </div>
+
+        <!-- Чат команды -->
+        <div id="chat-team" class="chat-container" style="display:none;">
+            <div class="chat-messages" id="teamMessages">
+                <div class="msg">
+                    <div class="sender">Капитан команды 7</div>
+                    <div class="text">Команда 7, построение у сцены в 10:45! Будьте готовы.</div>
+                    <div class="time">08:00</div>
+                </div>
+                <div class="msg">
+                    <div class="sender self">Семья Ивановых</div>
+                    <div class="text">Будем! А что нужно взять с собой на станции?</div>
+                    <div class="time">08:05</div>
+                </div>
+                <div class="msg">
+                    <div class="sender">Капитан команды 7</div>
+                    <div class="text">Спортивную форму, воду и хорошее настроение! Форма выдаётся на месте.</div>
+                    <div class="time">08:08</div>
+                </div>
+                <div class="msg">
+                    <div class="sender">Семья Кузнецовых</div>
+                    <div class="text">У нас есть запасная форма, если кому-то нужно.</div>
+                    <div class="time">08:12</div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="teamInput" placeholder="Написать в команду...">
+                <button onclick="sendMessage('team')">→</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 5: ВОПРОСЫ ===== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-questions">
+        <h3 class="page-title">❓ Вопросы организаторам</h3>
+        <p class="page-subtitle">Задайте вопрос — мы ответим в течение 30 минут.</p>
+
+        <div class="question-form">
+            <select id="questionTopic">
+                <option value="program">Программа</option>
+                <option value="food">Питание</option>
+                <option value="medical">Медицина</option>
+                <option value="living">Проживание</option>
+                <option value="transport">Трансфер</option>
+                <option value="other">Другое</option>
+            </select>
+            <textarea id="questionText" placeholder="Напишите ваш вопрос подробно..."></textarea>
+            <button class="btn-send" onclick="submitQuestion()">📨 Отправить вопрос</button>
+        </div>
+
+        <h4 style="font-family:'Inter',sans-serif; font-weight:700; color:#3D2B5A; margin-bottom:10px; font-size:18px;">Часто задаваемые вопросы</h4>
+        <div class="question-list" id="questionList">
+            <div class="q-item">
+                <div class="q">Где находится медпункт?</div>
+                <div class="a">Медпункт находится в главном корпусе, 1-й этаж, рядом с ресепшен. Дежурный врач работает круглосуточно. В экстренных случаях звоните +7 (999) 123-45-67.</div>
+                <span class="status answered">✅ Ответ дан</span>
+            </div>
+            <div class="q-item">
+                <div class="q">Будет ли вегетарианское меню?</div>
+                <div class="a">Да, у нас есть вегетарианский стол на завтрак, обед и ужин. Также вы можете заранее заказать специальный рацион у повара.</div>
+                <span class="status answered">✅ Ответ дан</span>
+            </div>
+            <div class="q-item">
+                <div class="q">Когда будет объявлен хедлайнер?</div>
+                <div class="a">Имя хедлайнера станет известно сегодня в 20:00 во время вечернего объявления на главной сцене. Следите за уведомлениями!</div>
+                <span class="status">⏳ Ожидает ответа</span>
+            </div>
+            <div class="q-item">
+                <div class="q">Можно ли купаться в озере?</div>
+                <div class="a">Да, купание разрешено с 10:00 до 19:00. Есть спасатель на пляже. Просим соблюдать правила безопасности.</div>
+                <span class="status answered">✅ Ответ дан</span>
+            </div>
+            <div class="q-item">
+                <div class="q">Есть ли Wi-Fi на территории?</div>
+                <div class="a">Бесплатный Wi-Fi доступен в главном корпусе и лаунж-зоне. В домиках сигнал может быть слабее.</div>
+                <span class="status answered">✅ Ответ дан</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 6: УЧАСТНИКИ ===== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-participants">
+        <h3 class="page-title">👥 Участники</h3>
+        <p class="page-subtitle">Все семьи на фестивале — 50 семей, 10 команд.</p>
+
+        <div style="margin-bottom:14px;">
+            <input type="text" placeholder="🔍 Поиск по фамилии..." style="width:100%; padding:14px 18px; border:3px solid #d5c0b0; border-radius:14px; font-family:'Source Sans 3',sans-serif; font-size:18px; background:#FFFFFF; box-shadow:0 3px 0 #d5c0b0;">
+        </div>
+
+        <div class="participant-item self">
+            <div class="info">
+                <div class="name">Семья Ивановых</div>
+                <div class="team">Команда 7 · Барнхаус №12</div>
+            </div>
+            <span class="badge badge-time">Вы</span>
+        </div>
+
+        <div class="participant-item">
+            <div class="info">
+                <div class="name">Семья Петровых</div>
+                <div class="team">Команда 3 · Барнхаус №3</div>
+            </div>
+            <button class="btn-chat" onclick="switchPage('page-chat')">💬</button>
+        </div>
+
+        <div class="participant-item">
+            <div class="info">
+                <div class="name">Семья Соколовых</div>
+                <div class="team">Команда 12 · Таунхаус №8</div>
+            </div>
+            <button class="btn-chat" onclick="switchPage('page-chat')">💬</button>
+        </div>
+
+        <div class="participant-item">
+            <div class="info">
+                <div class="name">Семья Морозовых</div>
+                <div class="team">Команда 5 · Барнхаус №7</div>
+            </div>
+            <button class="btn-chat" onclick="switchPage('page-chat')">💬</button>
+        </div>
+
+        <div class="participant-item">
+            <div class="info">
+                <div class="name">Семья Кузнецовых</div>
+                <div class="team">Команда 7 · Барнхаус №15</div>
+            </div>
+            <button class="btn-chat" onclick="switchPage('page-chat')">💬</button>
+        </div>
+
+        <div class="participant-item">
+            <div class="info">
+                <div class="name">Семья Волковых</div>
+                <div class="team">Команда 9 · Таунхаус №2</div>
+            </div>
+            <button class="btn-chat" onclick="switchPage('page-chat')">💬</button>
+        </div>
+
+        <div style="text-align:center; padding:14px; color:#6e5a7a; font-size:16px; background:#FFFFFF; border-radius:12px; border:2px solid #d5c0b0; box-shadow:0 3px 0 #d5c0b0; margin-top:4px;">
+            Всего 50 семей · Показано 6 из 50
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 7: ФОТО ===== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-photo">
+        <h3 class="page-title">📸 Фото и впечатления</h3>
+        <p class="page-subtitle">Лучшие моменты фестиваля. Добавляйте свои фото!</p>
+
+        <div class="photo-grid">
+            <div class="photo"><span class="label">🏕️ Открытие</span></div>
+            <div class="photo"><span class="label">⭐ Зарядка</span></div>
+            <div class="photo"><span class="label">🍳 Батл</span></div>
+            <div class="photo"><span class="label">🔥 Костер</span></div>
+            <div class="photo"><span class="label">🎭 Стендап</span></div>
+            <div class="photo"><span class="label">🎬 Кино</span></div>
+            <div class="photo"><span class="label">🏊 Озеро</span></div>
+            <div class="photo"><span class="label">🧖 Баня</span></div>
+            <div class="photo"><span class="label">🎉 Финал</span></div>
+        </div>
+
+        <button class="btn-upload">📤 Загрузить своё фото</button>
+        <button class="btn-nav block" style="margin-top:10px;">📥 Скачать все фото (архив)</button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== СТРАНИЦА 8: ПРОФИЛЬ ===== -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-profile">
+        <h3 class="page-title">⚙️ Профиль</h3>
+
+        <div class="block">
+            <h4>Семья Ивановых</h4>
+            <div class="profile-item"><span class="label">Состав</span><span class="value">4 человека (дети 15, 17)</span></div>
+            <div class="profile-item"><span class="label">Команда</span><span class="value">7</span></div>
+            <div class="profile-item"><span class="label">Домик</span><span class="value">Барнхаус №12</span></div>
+            <div class="profile-item"><span class="label">Статус</span><span class="value">Активный участник</span></div>
+            <div class="profile-item"><span class="label">NFC-карточка</span><span class="value">Активирована</span></div>
+        </div>
+
+        <div class="block">
+            <h4>Настройки</h4>
+            <div class="profile-settings">
+                <div class="setting">
+                    <span class="label">🔔 Push-уведомления</span>
+                    <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+                </div>
+                <div class="setting">
+                    <span class="label">🔊 Звук уведомлений</span>
+                    <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+                </div>
+                <div class="setting">
+                    <span class="label">🌐 Язык</span>
+                    <span class="value" style="font-weight:400; color:#3D2B5A;">Русский</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-logout">🚪 Выйти из аккаунта</button>
+        <div style="text-align:center; margin-top:12px; font-size:14px; color:#6e5a7a;">Версия 2.0.0 · NFC активирован</div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== НАВИГАЦИЯ ВНИЗУ ===== -->
+    <!-- ============================================================ -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-page="page-main"><span class="icon">🏠</span> Главная</button>
+        <button class="nav-item" data-page="page-schedule"><span class="icon">📅</span> Расписание</button>
+        <button class="nav-item" data-page="page-map"><span class="icon">🗺️</span> Карта</button>
+        <button class="nav-item" data-page="page-chat"><span class="icon">💬</span> Чаты</button>
+        <button class="nav-item" data-page="page-questions"><span class="icon">❓</span> Вопросы</button>
+        <button class="nav-item" data-page="page-participants"><span class="icon">👥</span> Участники</button>
+        <button class="nav-item" data-page="page-photo"><span class="icon">📸</span> Фото</button>
+        <button class="nav-item" data-page="page-profile"><span class="icon">⚙️</span> Профиль</button>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- ===== СКРИПТЫ ===== -->
+    <!-- ============================================================ -->
+    <script>
+        // ===== ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ =====
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-page') === pageId) btn.classList.add('active');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const pageId = this.getAttribute('data-page');
+                if (pageId) switchPage(pageId);
+            });
+        });
+
+        // ===== ПЕРЕКЛЮЧЕНИЕ ДНЕЙ =====
+        function showDay(day) {
+            document.querySelectorAll('.day-schedule').forEach(el => el.style.display = 'none');
+            const target = document.querySelector(`.day-schedule[data-day="${day}"]`);
+            if (target) target.style.display = 'block';
+        }
+
+        // ===== ПЕРЕКЛЮЧЕНИЕ ЧАТОВ =====
+        function switchChat(type) {
+            document.querySelectorAll('.chat-container').forEach(el => el.style.display = 'none');
+            const target = document.getElementById(`chat-${type}`);
+            if (target) target.style.display = 'block';
+        }
+
+        // ===== ОТПРАВКА СООБЩЕНИЙ С АВТООТВЕТОМ =====
+        function sendMessage(chatType) {
+            const inputId = chatType + 'Input';
+            const messagesId = chatType + 'Messages';
+            const input = document.getElementById(inputId);
+            const messages = document.getElementById(messagesId);
+
+            if (!input || !messages) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const now = new Date();
+            const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+            // Сообщение пользователя
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'msg';
+            msgDiv.innerHTML = `
+                <div class="sender self">Семья Ивановых</div>
+                <div class="text">${text}</div>
+                <div class="time">${time}</div>
+            `;
+            messages.appendChild(msgDiv);
+            messages.scrollTop = messages.scrollHeight;
+            input.value = '';
+
+            // Автоответ через 1-2 секунды
+            const delay = 1200 + Math.random() * 800;
+            setTimeout(() => {
+                const reply = getAutoReply(text, chatType);
+                const replyDiv = document.createElement('div');
+                replyDiv.className = 'msg';
+                const senderName = chatType === 'org' ? 'Организатор' :
+                                   chatType === 'team' ? 'Капитан команды 7' :
+                                   'Семья Соколовых';
+                const senderClass = chatType === 'org' ? 'org' : '';
+                replyDiv.innerHTML = `
+                    <div class="sender ${senderClass}">${senderName}</div>
+                    <div class="text">${reply}</div>
+                    <div class="time">${String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')}</div>
+                `;
+                messages.appendChild(replyDiv);
+                messages.scrollTop = messages.scrollHeight;
+            }, delay);
+        }
+
+        function getAutoReply(text, chatType) {
+            const lower = text.toLowerCase();
+            if (chatType === 'org') {
+                if (lower.includes('баня') || lower.includes('пар')) return 'Баня работает с 16:00 до 22:00. Запись на ресепшен.';
+                if (lower.includes('еда') || lower.includes('меню') || lower.includes('вегетариан')) return 'Вегетарианский стол есть. Подойдите к повару в столовой.';
+                if (lower.includes('мед') || lower.includes('врач') || lower.includes('аптеч')) return 'Медпункт в главном корпусе, 1-й этаж. Врач круглосуточно.';
+                if (lower.includes('трансфер') || lower.includes('автобус')) return 'Трансфер каждые 2 часа от станции до базы. Следующий в 15:00.';
+                return 'Спасибо за вопрос! Мы ответим в ближайшее время. А пока вы можете уточнить детали на ресепшен.';
+            }
+            if (chatType === 'team') {
+                if (lower.includes('построение') || lower.includes('сбор')) return 'Сбор в 10:45 у сцены. Не опаздывайте!';
+                if (lower.includes('форма') || lower.includes('одежда')) return 'Спортивная форма выдаётся на месте. Берите удобную обувь.';
+                return 'Договорились! Команда 7 — мы сильны вместе!';
+            }
+            // Общий чат
+            if (lower.includes('привет') || lower.includes('здрав')) return 'Всем привет! Рады видеть всех на фестивале!';
+            if (lower.includes('погода') || lower.includes('дождь')) return 'По прогнозу — солнечно. Но дождевик лучше взять с собой.';
+            if (lower.includes('интерес') || lower.includes('круто')) return 'Да, фестиваль обещает быть незабываемым! Участвуйте во всём!';
+            return 'Отличный вопрос! Кто-нибудь знает ответ? Делитесь опытом!';
+        }
+
+        // ===== ОТПРАВКА ВОПРОСА =====
+        function submitQuestion() {
+            const topic = document.getElementById('questionTopic');
+            const text = document.getElementById('questionText');
+            if (!text.value.trim()) return;
+
+            const list = document.getElementById('questionList');
+            const item = document.createElement('div');
+            item.className = 'q-item';
+            const topicNames = {
+                'program': 'Программа',
+                'food': 'Питание',
+                'medical': 'Медицина',
+                'living': 'Проживание',
+                'transport': 'Трансфер',
+                'other': 'Другое'
+            };
+            item.innerHTML = `
+                <div class="q">[${topicNames[topic.value]}] ${text.value}</div>
+                <span class="status">⏳ Ожидает ответа</span>
+            `;
+            list.prepend(item);
+            text.value = '';
+
+            // Автоответ через 2 секунды
+            setTimeout(() => {
+                const statusSpan = item.querySelector('.status');
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'a';
+                answerDiv.textContent = 'Спасибо за ваш вопрос! Мы передали его организаторам. Ответ появится в ближайшее время. Следите за обновлениями.';
+                item.appendChild(answerDiv);
+                statusSpan.textContent = '✅ Ответ дан';
+                statusSpan.className = 'status answered';
+            }, 2000);
+        }
+
+        // ===== КНОПКА "ВВОД" В ЧАТАХ =====
+        document.querySelectorAll('.chat-input input').forEach(input => {
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const chatType = this.id.replace('Input', '');
+                    sendMessage(chatType);
+                }
+            });
+        });
+
+        // ===== ЗАГРУЗКА ФОТО =====
+        document.querySelector('.btn-upload').addEventListener('click', function() {
+            alert('📸 Функция загрузки фото: выберите изображение с вашего устройства.');
+        });
+
+        // ===== ВЫХОД =====
+        document.querySelector('.btn-logout').addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите выйти? NFC-карточка будет деактивирована.')) {
+                alert('Вы вышли из аккаунта. Для повторного входа прикоснитесь NFC-картой.');
+            }
+        });
+
+        console.log('🚀 ELEVO Гид загружен!');
+        console.log('📍 База: Солнечный Бор-2, Псковская область, д. Опухлики');
+        console.log('👨‍👩‍👧‍👦 Семья Ивановых, добро пожаловать!');
+    </script>
+
+</body>
+</html>
